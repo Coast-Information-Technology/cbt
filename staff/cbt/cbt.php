@@ -319,31 +319,29 @@ score text(255)
     ?>
 
     <script>
-        setInterval(function() {
-            var a = document.getElementById('hours').innerHTML;
-            var b = document.getElementById('minutes').innerHTML;
-            var c = document.getElementById('seconds').innerHTML;
+        // Fixed: Avoid octal numbers, properly clear interval, parse ints, and logic cleanup
+        (function() {
+            var warningShown3Min = false;
+            var warningShown20Sec = false;
+            var intervalId = setInterval(function() {
+                var a = parseInt(document.getElementById('hours').innerHTML, 10);
+                var b = parseInt(document.getElementById('minutes').innerHTML, 10);
+                var c = parseInt(document.getElementById('seconds').innerHTML, 10);
 
-
-            if (a == 00 && b == 03 && c == 00) {
-                document.getElementById('id01').innerHTML = 'Less than 3 minutes remaining';
-            } else {
-                if (a == 00 && b == 00 && c == 20) {
+                if (!warningShown3Min && a === 0 && b === 3 && c === 0) {
+                    document.getElementById('id01').innerHTML = 'Less than 3 minutes remaining';
+                    warningShown3Min = true;
+                } else if (!warningShown20Sec && a === 0 && b === 0 && c === 20) {
                     document.getElementById('id01').innerHTML = 'Less than 20 seconds remaining';
-                } else {
-
-                    if (a == 00 && b == 00 && c == 00) {
-                        $("#ido1").modal({
-                            backdrop: "static"
-                        });
-                        clearInterval();
-                    }
-
+                    warningShown20Sec = true;
+                } else if (a === 0 && b === 0 && c === 0) {
+                    $("#ido1").modal({
+                        backdrop: "static"
+                    });
+                    clearInterval(intervalId);
                 }
-            }
-            clearInterval();
-
-        }, 1000);
+            }, 1000);
+        })();
     </script>
 
 </body>
