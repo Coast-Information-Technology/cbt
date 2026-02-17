@@ -204,9 +204,9 @@ confirm($result);
                     </div>
 
                 </div>
-                <p align="center">&copy; <?php echo $call['school'] ?> | <span style="color: red;"> <a
-                            href="https://coastresearchtechnology.com.ng" target="_blank"><span
-                                style="color: purple; ">Coast Research Technology</span></a></span> </p>
+                <p align="center">&copy; CBT System <?php echo date("Y"); ?> | <span style="color: red;"> <a
+                            href="https://curlback.com" target="_blank"><span
+                                style="color: purple; ">curlback</span></a></span> </p>
             </div>
         </div>
     </div>

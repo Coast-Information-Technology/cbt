@@ -12,9 +12,9 @@ if(isset($_SESSION['examid'])) {
 
     //check if this table exit in the database
     $ssl = "SHOW TABLES";
-    $res = query($sql);
+    $res = query($ssl);
     while ($row = mysqli_fetch_row($res)) {
-    if($row[0] == 1) {
+    if($row[0] == $e_id) {
         
     //drop the virtual table
     $snl = "DROP TABLE `$e_id`";
@@ -122,9 +122,9 @@ $row = mysqli_fetch_array($rsl);
 
 
             <br />
-            <p align="center">&copy; <?php echo $call['school'] ?> | <span style="color: red;"> <a
-                        href="https://coastresearchtechnology.com.ng" target="_blank"><span
-                            style="color: purple; ">Coast Research Technology</span></a></span> </p>
+            <p align="center">&copy; CBT System <?php echo date("Y"); ?> | <span style="color: red;"> <a
+                        href="https://curlback.com" target="_blank"><span
+                            style="color: purple; ">curlback</span></a></span> </p>
         </div>
 
     </div>

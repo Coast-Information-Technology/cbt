@@ -12,24 +12,21 @@ $max = $rdw['attempt'];
 
 
 //IF HOUR IS NULL SET TO ZZERO
-if($rdw['hour'] == null) {
+if ($rdw['hour'] == null) {
 
     $a = 0;
-
 } else {
 
     $a = $rdw['hour'];
 }
 
 //if minutes is niot set
-if($rdw['min'] == null) {
+if ($rdw['min'] == null) {
 
     $b = 0;
-
 } else {
 
     $b = $rdw['min'];
-
 }
 
 
@@ -37,12 +34,12 @@ if($rdw['min'] == null) {
 $a = $a * 60 + $b;
 
 
-if(!isset($data) && !isset($e_id) && !isset($sur)) {
-  header("location: ./");
+if (!isset($data) && !isset($e_id) && !isset($sur)) {
+    header("location: ./");
 } else {
 
-//create a table to save the echoed dataset
-$ssl = "CREATE TABLE `".$e_id."`
+    //create a table to save the echoed dataset
+    $ssl = "CREATE TABLE `" . $e_id . "`
 (
 id INT(255) NOT NULL AUTO_INCREMENT PRIMARY KEY,
 sn text(255),
@@ -55,42 +52,41 @@ correct text(255),
 userans text(255),
 score text(255)
 )";
-$resul = query($ssl);
-confirm($resul);
-if(!$resul) {
+    $resul = query($ssl);
+    confirm($resul);
+    if (!$resul) {
 
-    redirect("./instruct?id=$data");
+        redirect("./instruct?id=$data");
     }
 
 
 
-//display and random values from db
-$spl = "SELECT * FROM  `".$data."` ORDER BY RAND()"; 
-$rpsult = query($spl);
-while($row = mysqli_fetch_array($rpsult)) {
-    
-    //echo $row['question']."<br>";
-    
+    //display and random values from db
+    $spl = "SELECT * FROM  `" . $data . "` ORDER BY RAND()";
+    $rpsult = query($spl);
+    while ($row = mysqli_fetch_array($rpsult)) {
 
-    //set the result to a variable
-    $b = $row['sn'];
-    $c = escape($row['question']);
-    $d = escape($row['oa']);
-    $e = escape($row['ob']);
-    $f = escape($row['oc']);
-    $g = escape($row['od']);
-    $h = escape($row['correct']);
+        //echo $row['question']."<br>";
 
 
-//insert into virtual table
-$sol = "INSERT INTO `".$e_id."`(`sn`, `question`, `oa`, `ob`, `oc`, `od`, `correct`)";
-$sol.= " VALUES('$b', '$c', '$d', '$e', '$f', '$g', '$h')";
-$result = query($sol);
-confirm($result);
-    
+        //set the result to a variable
+        $b = $row['sn'];
+        $c = escape($row['question']);
+        $d = escape($row['oa']);
+        $e = escape($row['ob']);
+        $f = escape($row['oc']);
+        $g = escape($row['od']);
+        $h = escape($row['correct']);
+
+
+        //insert into virtual table
+        $sol = "INSERT INTO `" . $e_id . "`(`sn`, `question`, `oa`, `ob`, `oc`, `od`, `correct`)";
+        $sol .= " VALUES('$b', '$c', '$d', '$e', '$f', '$g', '$h')";
+        $result = query($sol);
+        confirm($result);
+    }
 }
-}
- ?>
+?>
 <!DOCTYPE html>
 <html>
 <title><?php echo $call['school'] ?> | CBT</title>
@@ -128,16 +124,16 @@ confirm($result);
 <!--===============================================================================================-->
 </head>
 <style>
-.blink_me {
+    .blink_me {
 
-    animation: blinker 1s linear infinite;
-}
-
-@keyframes blinker {
-    50% {
-        opacity: 0;
+        animation: blinker 1s linear infinite;
     }
-}
+
+    @keyframes blinker {
+        50% {
+            opacity: 0;
+        }
+    }
 </style>
 
 <body>
@@ -155,7 +151,7 @@ confirm($result);
                             <img src="../images/logo.png" style="height: 150px" alt="<?php echo $call['school'] ?>">
                             <br><br>
                             <p>Full Name.:<strong> <?php echo strtoupper($sur) ?></strong></p>
-                            <p>Your Exam ID.: <strong> <?php echo strtoupper($e_id)?></strong></p>
+                            <p>Your Exam ID.: <strong> <?php echo strtoupper($e_id) ?></strong></p>
                             <p style="color: red;"><strong>Don`t refresh this page</strong></p>
 
 
@@ -207,9 +203,9 @@ confirm($result);
                     </div>
 
                 </div>
-                <p align="center">&copy; <?php echo $call['school'] ?> | <span style="color: red;"> <a
-                            href="https://coastresearchtechnology.com.ng" target="_blank"><span
-                                style="color: purple; ">Coast Research Technology</span></a></span> </p>
+                <p align="center">&copy; CBT System <?php echo date("Y"); ?> | <span style="color: red;"> <a
+                            href="https://curlback.com" target="_blank"><span
+                                style="color: purple; ">curlback</span></a></span> </p>
             </div>
         </div>
     </div>
@@ -317,37 +313,37 @@ confirm($result);
         const timeinterval = setInterval(updateClock, 1000);
     }
 
-    const deadline = new Date(Date.parse(new Date()) + ".$a." * 60 * 1000);
+    const deadline = new Date(Date.parse(new Date()) + " . $a . " * 60 * 1000);
     initializeClock('clockdiv', deadline);
     </script>";
     ?>
 
     <script>
-    setInterval(function() {
-        var a = document.getElementById('hours').innerHTML;
-        var b = document.getElementById('minutes').innerHTML;
-        var c = document.getElementById('seconds').innerHTML;
+        setInterval(function() {
+            var a = document.getElementById('hours').innerHTML;
+            var b = document.getElementById('minutes').innerHTML;
+            var c = document.getElementById('seconds').innerHTML;
 
 
-        if (a == 00 && b == 03 && c == 00) {
-            document.getElementById('id01').innerHTML = 'Less than 3 minutes remaining';
-        } else {
-            if (a == 00 && b == 00 && c == 20) {
-                document.getElementById('id01').innerHTML = 'Less than 20 seconds remaining';
+            if (a == 00 && b == 03 && c == 00) {
+                document.getElementById('id01').innerHTML = 'Less than 3 minutes remaining';
             } else {
+                if (a == 00 && b == 00 && c == 20) {
+                    document.getElementById('id01').innerHTML = 'Less than 20 seconds remaining';
+                } else {
 
-                if (a == 00 && b == 00 && c == 00) {
-                    $("#ido1").modal({
-                        backdrop: "static"
-                    });
-                    clearInterval();
+                    if (a == 00 && b == 00 && c == 00) {
+                        $("#ido1").modal({
+                            backdrop: "static"
+                        });
+                        clearInterval();
+                    }
+
                 }
-
             }
-        }
-        clearInterval();
+            clearInterval();
 
-    }, 1000);
+        }, 1000);
     </script>
 
 </body>

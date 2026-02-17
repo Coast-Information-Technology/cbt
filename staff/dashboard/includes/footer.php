@@ -1,7 +1,7 @@
   <footer class="main-footer">
-      <strong>&copy; <?php echo $call['school'] ." ". date("Y") ?></strong>
+      <strong>&copy; CBT System <?php echo date("Y"); ?></strong>
       <div class="float-right d-none d-sm-inline-block">
-          <strong>Developed by: <a href="https://coastresearchtechnology.com.ng" target="_blank"><span
-                      style="color: purple; ">Coast Research Technology</span></a></strong>
+          <strong>Developed by: <a href="https://curlback.com" target="_blank"><span
+                      style="color: purple; ">curlback</span></a></strong>
       </div>
   </footer>
